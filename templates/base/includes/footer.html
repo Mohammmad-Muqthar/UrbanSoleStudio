@@ -1,0 +1,98 @@
+{% load static %}
+
+<style>
+    .footer {
+        background: #111;
+        color: white;
+        padding: 40px 30px; /* bigger height */
+        margin-top: 50px;
+    }
+
+    .footer-container {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .footer-section {
+        width: 30%;
+        min-width: 200px;
+        margin-bottom: 20px;
+    }
+
+    .footer h3 {
+        margin-bottom: 15px;
+        color: orange;
+    }
+
+    .footer p, .footer a {
+        color: #ccc;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .footer a:hover {
+        color: orange;
+    }
+
+    .footer-bottom {
+        text-align: center;
+        margin-top: 20px;
+        border-top: 1px solid #333;
+        padding-top: 10px;
+        font-size: 13px;
+        color: #aaa;
+    }
+
+    .logo-footer {
+        display: flex;
+        align-items: center;
+    }
+
+    .logo-footer img {
+        width: 150px;
+        margin-right: 10px;
+    }
+</style>
+
+<div class="footer">
+
+    <div class="footer-container">
+
+        <!-- Logo & About -->
+        <div class="footer-section">
+            <div class="logo-footer">
+                <img src="{% static 'images/logo.png' %}" alt="logo">
+                <h2>UrbanSoleStudio</h2>
+            </div>
+            <br><br>
+            <p>Your one-stop destination for stylish and comfortable shoes.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <p><a href="/">Home</a></p>
+            <p><a href="/products/">Products</a></p>
+            <p><a href="/men/">Men</a></p>
+            <p><a href="/women/">Women</a></p>
+            <p><a href="/products/">Contact</a></p>
+            
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-section">
+            <h3>Contact</h3>
+            <p>Email: support@UrbanSoleStudio.com</p>
+            <p>Phone: +91 9876543210</p>
+            <p>Location: Bengaluru, India</p>
+        </div>
+
+    </div>
+
+    <!-- Bottom -->
+    <div class="footer-bottom">
+        © 2026 UrbanSoleStudio | All Rights Reserved
+    </div>
+
+</div>
