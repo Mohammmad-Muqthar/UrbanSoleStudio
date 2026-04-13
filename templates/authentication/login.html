@@ -1,0 +1,60 @@
+{% load static %}
+<style>
+    *{
+        padding: 0;
+        margin: 0;
+    }
+    .auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 80px;   /* spacing between left + right */
+  padding: 20px;
+
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+}
+.auth-header h1 {
+  color: #ffffff;   /* white */
+}
+
+.auth-header p {
+  color: #cbd5e1;   /* light grey (premium look) */
+}
+</style>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<section class="auth-page">
+
+  <!-- 🔥 LEFT SIDE TITLE -->
+  <div class="auth-header">
+    <h1>Urban Sole</h1>
+    <p>Login to visit the store</p>
+  </div>
+
+  <!-- 🔥 RIGHT SIDE FORM -->
+  <div class="auth-card">
+
+    <form method="post">
+      {% csrf_token %}
+
+      {% for field in form %}
+        {% include 'base/includes/basicFormField.html' %}
+      {% endfor %}
+
+      {% for error in form.non_field_errors %}
+        <div class="text-danger">{{ error }}</div>
+      {% endfor %}
+
+      <button type="submit" class="btn-primary">Log in</button>
+
+      <div class="auth-links">
+        <p>Don't have an account? <a href="{% url 'signup' %}">Sign up</a></p>
+        <p><a href="{% url 'send_otp' %}">Forgot Password</a></p>
+      </div>
+
+    </form>
+
+  </div>
+
+</section>

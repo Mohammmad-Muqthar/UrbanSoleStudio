@@ -1,0 +1,35 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style3.css' %}">
+<div class="carousel-page">
+
+  <div class="carousel-card">
+
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <h3>Add / Edit Carousel</h3>
+
+      <div class="form-group">
+        {{ form.image.label_tag }}
+        {{ form.image }}
+      </div>
+
+      <div class="form-group">
+        {{ form.title.label_tag }}
+        {{ form.title }}
+      </div>
+
+      <div class="form-group">
+        {{ form.caption.label_tag }}
+        {{ form.caption }}
+      </div>
+
+      <button type="submit" class="submit-btn">
+        Save Carousel
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

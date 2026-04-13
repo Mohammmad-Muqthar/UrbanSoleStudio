@@ -1,0 +1,44 @@
+<div style="padding: 20px;" class="category-page">
+
+  <div class="category-section">
+    <h2>Shop by Category</h2>
+
+    <div class="category-grid">
+
+      {% for category in category_images %}
+      <div class="category-card">
+
+        <div class="category-img">
+          <img src="{{ category.image.url }}">
+
+          {% if request.user.is_staff %}
+         <div class="overlay">
+
+  <!-- EDIT -->
+  <a href="{% url 'category_edit' category.pk %}" class="edit">
+    Edit
+  </a>
+
+  <!-- DELETE -->
+  <a href="{% url 'category_delete' category.pk %}" class="delete">
+    Delete
+  </a>
+
+</div>
+          {% endif %}
+        </div>
+
+        <div class="category-content">
+          <h5>{{ category.title }}</h5>
+          <a href="{% url 'product_by_category' category.pk %}">
+            View Products
+          </a>
+        </div>
+
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+
+</div>

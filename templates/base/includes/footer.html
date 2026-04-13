@@ -2,7 +2,7 @@
 
 <style>
     .footer {
-        background: #111;
+        background: rgba(28, 29, 29, 0.9);
         color: white;
         padding: 40px 30px; /* bigger height */
         margin-top: 50px;
@@ -72,11 +72,9 @@
         <!-- Quick Links -->
         <div class="footer-section">
             <h3>Quick Links</h3>
-            <p><a href="/">Home</a></p>
-            <p><a href="/products/">Products</a></p>
-            <p><a href="/men/">Men</a></p>
-            <p><a href="/women/">Women</a></p>
-            <p><a href="/products/">Contact</a></p>
+            <p><a href="{% url 'home_page' %}">Home</a></p>
+            <p><a href="{% url 'about_page' %}">About</a></p>
+            <p><a href="{% url 'category_list' %}">categories</a></p>
             
         </div>
 

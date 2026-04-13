@@ -1,0 +1,34 @@
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/style1.css' %}">
+<section class="auth-page">
+
+  <!-- TOP HEADER -->
+  <div class="auth-header">
+    <h1>Urban Sole</h1>
+    <p>Create your account</p>
+  </div>
+
+  <!-- FORM CARD -->
+  <div class="card">
+
+    <h2 class="form-title">Register</h2>
+
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      {% for field in form %}
+        {% include 'base/includes/basicFormField.html' %}
+      {% endfor %}
+
+      <button type="submit" class="btn-primary">Create Account</button>
+
+      <p class="text-center mt-3 mb-0">
+        Already have an account?
+        <a href="{% url 'signin' %}">Sign in</a>
+      </p>
+    </form>
+
+  </div>
+
+</section>

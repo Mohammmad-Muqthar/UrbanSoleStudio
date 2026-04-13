@@ -1,0 +1,95 @@
+{% extends 'base/base.html' %}
+
+{% block content %}
+
+<style>
+  /* ===== PAGE ===== */
+.checkout-wrapper {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+/* ===== TITLE ===== */
+.checkout-title {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* ===== TOTAL ===== */
+.checkout-total {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 18px;
+  font-weight: 600;
+  color: green;
+}
+
+/* ===== INPUT FIELDS ===== */
+.checkout-form input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.checkout-form input:focus {
+  border-color: #000;
+  box-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+/* ===== BUTTON ===== */
+.checkout-btn {
+  width: 100%;
+  padding: 12px;
+  background: green;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.checkout-btn:hover {
+  background: darkgreen;
+}  
+</style>
+<h2 style="padding-top: 30px;" class="checkout-title">Checkout</h2>
+
+<div class="checkout-wrapper">
+
+  <div class="checkout-total">
+    Total Amount: ₹{{ total }}
+  </div>
+
+<form method="POST" class="checkout-form">
+  {% csrf_token %}
+
+  <input type="text" name="name" placeholder="Full Name" required>
+
+  <input type="text" name="street" placeholder="Street / House No" required>
+
+  <input type="text" name="city" placeholder="Town / City" required>
+
+  <input type="text" name="pincode" placeholder="Pincode" required>
+
+  <input type="text" name="phone" placeholder="Phone Number" required>
+
+  <button type="submit" class="checkout-btn">
+    Place Order
+  </button>
+</form>
+
+</div>
+{% endblock %}

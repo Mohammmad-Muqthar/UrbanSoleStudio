@@ -1,0 +1,24 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style2.css' %}">
+<div class="category-form-page">
+
+  <div class="category-card">
+
+    <h2>Delete Category</h2>
+
+    <img src="{{ object.image.url }}" class="delete-img">
+
+    <p>Are you sure you want to delete "<strong>{{ object.title }}</strong>"?</p>
+
+    <form method="POST">
+      {% csrf_token %}
+      <button type="submit" class="btn-danger">
+        Yes, Delete
+      </button>
+    </form>
+
+    <a href="{% url 'home_page' %}" class="cancel-btn">Cancel</a>
+
+  </div>
+
+</div>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Payment</title>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .payment-card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 350px;
+    }
+
+    .payment-card h2 {
+      margin-bottom: 10px;
+    }
+
+    .amount {
+      font-size: 22px;
+      font-weight: bold;
+      color: green;
+      margin-bottom: 20px;
+    }
+
+    .pay-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #0b5ed7, #003f88);
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .pay-btn:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="payment-card">
+
+  <h2>Complete Payment</h2>
+
+  <button id="razorpay-btn" class="pay-btn">
+  Pay Online 💳
+</button><br><br>
+
+>
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function(){
+
+    var options = {
+        "key": "{{ key }}",
+        "amount": "{{ payment.amount }}",
+        "currency": "INR",
+        "name": "Urban Sole",
+        "description": "Order Payment",
+        "order_id": "{{ payment.id }}",
+
+        "handler": function (response){
+            alert("Payment Successful ✅");
+            window.location.href = "{% url 'payment_success' order.id %}";
+        },
+
+        "modal": {
+            "ondismiss": function(){
+                alert("Payment Cancelled ❌");
+            }
+        }
+    };
+
+    var rzp = new Razorpay(options);
+
+    // ✅ Razorpay button
+    document.getElementById("razorpay-btn").onclick = function(e){
+        rzp.open();
+        e.preventDefault();
+    };
+
+    // ✅ COD button
+    document.getElementById("cod-btn").onclick = function(){
+        window.location.href = "{% url 'cod_success' order.id %}";
+    };
+
+});
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style5.css' %}">
+
+<div class="my-form-wrapper">
+
+  <div class="my-form-card">
+    <h2>Delete Image</h2>
+
+    <img src="{{ object.image.url }}" class="delete-img">
+
+    <p>Are you sure you want to delete this image?</p>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <button type="submit" class="my-btn my-delete-btn">
+        Yes, Delete
+      </button>
+
+    </form>
+
+    <a href="{% url 'product_detail' object.product.pk %}" class="my-cancel-btn">
+      Cancel
+    </a>
+
+  </div>
+
+</div>

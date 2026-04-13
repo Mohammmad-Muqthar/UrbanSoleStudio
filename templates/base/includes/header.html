@@ -1,96 +1,337 @@
 {% load static %}
-
 <style>
-    .navbar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background: #111;
-        padding: 10px 30px;
-    }
+/* ===== NAVBAR ===== */
+.custom-navbar {
+  background:  rgba(19, 19, 19, 0.9);  /* glass dark */
+  backdrop-filter: blur(12px);
+  padding: 15px 0;
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 
-    .logo {
-        display: flex;
-        align-items: center;
-        color: white;
-        font-size: 22px;
-        font-weight: bold;
-    }
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
 
-    .logo img {
-        width: 150px;
-        height: 70px;
-        margin-right: 10px;
-        border-radius: 5px;
-    }
+/* ===== CONTAINER ===== */
+.nav-container {
+  width: 90%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 
-    .menu {
-        display: flex;
-        align-items: center;
-    }
+/* ===== LOGO ===== */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: white;
+}
 
-    .menu a {
-        color: white;
-        text-decoration: none;
-        margin: 0 15px;
-    }
+.logo-img {
+  width: 42px;
+  margin-right: 10px;
+  transition: transform 0.3s ease;
+}
 
-    .menu a:hover {
-        color: orange;
-    }
+.nav-logo:hover .logo-img {
+  transform: rotate(8deg) scale(1.1);
+}
 
-    /* Dropdown */
-    .dropdown {
-        position: relative;
-    }
+.brand-text {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
 
-    .dropdown-content {
-        display: none;
-        position: absolute;
-        background: white;
-        min-width: 180px;
-        top: 30px;
-        border-radius: 5px;
-        overflow: hidden;
-    }
+/* ===== MENU ===== */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
 
-    .dropdown-content a {
-        display: block;
-        padding: 10px;
-        color: black;
-        text-decoration: none;
-    }
+/* ===== LINKS ===== */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
 
-    .dropdown-content a:hover {
-        background: #eee;
-    }
+.nav-links li a {
+  text-decoration: none;
+  color: #ccc;
+  font-size: 16px;
+  position: relative;
+  transition: 0.3s;
+}
 
-    .dropdown:hover .dropdown-content {
-        display: block;
-    }
+/* underline hover effect */
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -5px;
+  background: #ffffff;
+  transition: 0.3s;
+}
+
+.nav-links li a:hover {
+  color: #fff;
+}
+
+.nav-links li a:hover::after {
+  width: 100%;
+}
+
+/* ===== DROPDOWN ===== */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-btn {
+  cursor: pointer;
+  color: #ccc;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;   /* 🔥 attaches directly */
+  left: 0;
+  background: rgba(20,20,20,0.95);
+  backdrop-filter: blur(10px);
+  display: none;
+  list-style: none;
+  padding: 8px;
+  border-radius: 10px;
+  min-width: 150px;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.dropdown-menu li {
+  margin: 8px 0;
+}
+
+.dropdown-menu li a {
+  color: #ddd;
+  text-decoration: none;
+  transition: 0.8s;
+}
+
+.dropdown-menu li a:hover {
+  color: #ffffff;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+/* ===== SEARCH ===== */
+.search-form {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.08);
+  border-radius: 30px;
+  padding: 5px 10px;
+}
+
+.search-form input {
+  padding: 6px 10px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+}
+
+.search-form button {
+  margin-left: 5px;
+  padding: 6px 12px;
+  background: linear-gradient(135deg, #ff4d4d, #ff1a1a);
+  border: none;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.search-form button:hover {
+  transform: scale(1.05);
+}
+
+/* ===== TOGGLE (MOBILE) ===== */
+.nav-toggle {
+  display: none;
+  font-size: 24px;
+  background: none;
+  border: none;
+  color: white;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-menu {
+    display: none;
+    flex-direction: column;
+    background: rgba(15,32,39,0.95);
+    backdrop-filter: blur(10px);
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    width: 220px;
+    padding: 20px;
+    border-radius: 15px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+.auth-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* USER NAME */
+.user-name {
+  font-weight: 600;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+/* LOGIN BUTTON */
+.login-btn {
+
+  background: (#2196F3);
+  
+  padding: 6px 25px;
+  border-radius: 20px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background: #0b5ed7;
+  
+}
+
+/* REGISTER BUTTON */
+.register-btn {
+  background: (#2196F3);
+  color: #fff;
+  padding: 6px 16px;
+  border-radius: 20px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.register-btn:hover {
+  background: #0b5ed7;
+}
+
+/* LOGOUT BUTTON */
+.logout-btn {
+  background: #ff3c3c;
+  color: #fff;
+  border: none;
+  padding: 6px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: #971e2a;
+}
+.custom-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 99999;   /* 🔥 increase this */
+}
 </style>
+<nav class="custom-navbar">
+  <div class="nav-container">
 
-<div class="navbar">
-    <!-- Logo -->
-    <div class="logo">
-        <img src="{% static 'images/logo.png' %}" alt="logo">
-        UrbanSoleStudio
-    </div>
+    <!-- LOGO -->
+    <a class="nav-logo" href="/">
+      <img src="{% static 'images/logo.png' %}" class="logo-img">
+      <span class="brand-text">Urban Sole</span>
+    </a>
 
-    <!-- Menu -->
-    <div class="menu">
-        <a href="/">Home</a>
-        <a href="about/">About</a>
-        <a href="/">Contact</a>
-        <!-- ✅ Manage Dropdown -->
-        <div class="dropdown">
-            <a href="#">Manage ⬇</a>
-            <div class="dropdown-content">
-                <a href="{% url 'carousel_list' %}">carousel</a>
-                <a href="/women/">products</a>
-            </div>
-        </div>
+    <!-- TOGGLE BUTTON (for mobile) -->
+    <button class="nav-toggle" onclick="toggleMenu()">☰</button>
 
-        <a href="#">Contact</a>
-    </div>
+    <!-- MENU -->
+    <div class="nav-menu" id="navMenu">
+
+      <!-- LINKS -->
+      <ul class="nav-links">
+        <li><a href="{% url 'home_page' %}">Home</a></li>
+        <li><a href="{% url 'about_page' %}">About</a></li>
+        <li><a href="{% url 'category_list' %}">Category</a></li>
+       
+
+        {% if request.user.is_staff %}
+        <li><a href="{% url 'cart_detail' %}">Cart</a></li>
+       
+
+
+
+  <li><a href="{% url 'my_orders' %}">My Orders</a></li>
+
+
+        <li class="dropdown">
+          <span class="dropdown-btn">Manage ▾</span>
+          <ul class="dropdown-menu">
+            <li><a href="{% url 'carousel_list' %}">Carousel</a></li>
+            <li><a href="{% url 'category_list' %}">categories</a></li>
+            
+          </ul>
+          
+        </li>
+        {% endif %}
+      </ul>
+
+      <!-- SEARCH -->
+      <form class="search-form">
+        <input type="search" placeholder="Search...">
+        <button type="submit">Search</button>
+      </form>
+      <!-- AUTH BUTTONS -->
+<div class="auth-section">
+  
+
+  {% if user.is_authenticated %}
+    
+    <!-- USER NAME -->
+    <span class="user-name">👤 {{ user.username }}</span>
+
+    <!-- LOGOUT BUTTON -->
+    <form action="{% url 'logout' %}" method="post" style="display:inline;">
+      {% csrf_token %}
+      <button type="submit" class="logout-btn">Logout</button>
+    </form>
+
+  {% else %}
+
+    <a href="{% url 'signin' %}" class="btn-auth login-btn">Login</a>
+    <a href="{% url 'signup' %}" class="btn-auth register-btn">Register</a>
+
+  {% endif %}
+
 </div>
+    </div>
+  </div>
+</nav>

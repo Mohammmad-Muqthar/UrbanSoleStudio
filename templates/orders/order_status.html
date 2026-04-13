@@ -1,0 +1,65 @@
+{% extends 'base/base.html' %}
+
+{% block content %}
+
+<style>
+.order-box {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 25px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: green;
+  color: white;
+}
+</style>
+
+<div class="order-box">
+
+  <h2>🎉 Order Placed Successfully!</h2>
+
+  <p><strong>Order ID:</strong> {{ order.id }}</p>
+
+ <p>
+  <strong>Status:</strong>
+
+  {% if order.status == "Paid" %}
+    <span style="color: green;">Paid ✅</span>
+
+  {% elif order.status == "COD" %}
+    <span style="color: orange;">Cash on Delivery 📦</span>
+
+  {% else %}
+    <span style="color: red;">Pending</span>
+  {% endif %}
+</p>
+
+  <p><strong>Name:</strong> {{ order.name }}</p>
+  <p><strong>Address:</strong> {{ order.address }}</p>
+  <p><strong>Phone:</strong> {{ order.phone }}</p>
+
+  <hr>
+
+  <h3>Items:</h3>
+
+  {% for item in order.items.all %}
+    <p>
+      {{ item.product.name }} (Size: {{ item.size }})  
+      - Qty: {{ item.quantity }}  
+      - ₹{{ item.price }}
+    </p>
+  {% endfor %}
+
+  <hr>
+
+  <h3>Total: ₹{{ order.total_amount }}</h3>
+
+</div>
+
+{% endblock %}

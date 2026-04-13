@@ -1,0 +1,29 @@
+{% extends 'base/base.html' %}
+
+{% block title %}
+home
+{% endblock %}
+
+{% block content %}
+
+
+ {% if request.user.is_staff %}
+  <!-- ADD BUTTON -->
+  <div style="padding: 50px;" class="category-header">
+    <h2>Categories</h2>
+
+   
+    <a href="{% url 'category_add' %}" class="add-category-btn">
+      + Add Category
+    </a>
+    {% endif %}
+  </div>
+
+  <!-- CATEGORY CARDS -->
+
+    {% include 'products/includes/categorycard.html' %}
+  </div>
+
+</div>
+
+{% endblock %}

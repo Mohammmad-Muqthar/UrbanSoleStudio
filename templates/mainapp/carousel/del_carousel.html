@@ -1,0 +1,25 @@
+
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style3.css' %}">
+<div class="carousel-page">
+
+  <div class="carousel-card">
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <h3>Delete Carousel</h3>
+
+      <img src="{{ object.image.url }}" class="carousel-img">
+
+      <p><strong>{{ object.title }}</strong></p>
+
+      <button type="submit" class="submit-btn delete-btn">
+        Delete
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

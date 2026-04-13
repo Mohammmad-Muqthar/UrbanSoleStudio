@@ -1,0 +1,126 @@
+/* ===== PAGE ===== */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f4f6;
+}
+
+/* ===== WRAPPER ===== */
+.my-form-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== CARD ===== */
+.my-form-card {
+  width: 100%;
+  max-width: 450px;
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* ===== TITLE ===== */
+.my-form-card h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #111827;
+}
+
+/* ===== IMAGE PREVIEW ===== */
+.delete-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+/* ===== FORM GROUP ===== */
+.my-form-group {
+  margin-bottom: 15px;
+}
+
+.my-form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #333;
+}
+
+/* ===== INPUT ===== */
+.my-form-card input,
+.my-form-card textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  transition: 0.3s;
+}
+
+.my-form-card input:focus,
+.my-form-card textarea:focus {
+  border-color: #2563eb;
+  outline: none;
+}
+
+/* FILE INPUT */
+.my-form-card input[type="file"] {
+  padding: 6px;
+}
+
+/* ===== COMMON BUTTON ===== */
+.my-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 30px;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+/* ===== UPDATE BUTTON ===== */
+.my-update-btn {
+  background: linear-gradient(135deg, #111827, #374151);
+}
+
+.my-update-btn:hover {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  transform: scale(1.02);
+}
+
+/* ===== DELETE BUTTON ===== */
+.my-delete-btn {
+  background: #ef4444;
+}
+
+.my-delete-btn:hover {
+  background: #dc2626;
+  transform: scale(1.02);
+}
+
+/* ===== TEXT ===== */
+.my-form-card p {
+  text-align: center;
+  color: #444;
+  margin: 10px 0;
+}
+
+/* ===== CANCEL BUTTON ===== */
+.my-cancel-btn {
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+  text-decoration: none;
+  color: #555;
+  font-size: 14px;
+}
+
+.my-cancel-btn:hover {
+  color: #000;
+}

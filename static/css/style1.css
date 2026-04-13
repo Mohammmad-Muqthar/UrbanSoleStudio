@@ -1,0 +1,131 @@
+/* ===== PAGE LAYOUT ===== */
+*{
+  margin: 0;
+  padding: 0;
+}
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;   /* center whole layout */
+  align-items: center;
+
+  gap: 80px;   /* 🔥 SPACE BETWEEN TEXT & CARD */
+
+  padding: 20px;
+
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+}
+
+/* ===== LEFT SIDE (STORE NAME) ===== */
+.auth-header {
+  color: white;
+  max-width: 350px;
+}
+
+.auth-header h1 {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.auth-header p {
+  font-size: 16px;
+  opacity: 0.8;
+}
+
+/* ===== CARD ===== */
+.card {
+  width: 380px;
+  padding: 30px;
+  border-radius: 15px;
+
+  background: #ffffff;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+/* ===== TITLE ===== */
+.form-title {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 22px;
+  font-weight: 600;
+                                
+}
+
+/* ===== FORM GROUP ===== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+/* ===== INPUT ===== */
+.form-control {
+  width: 100%;
+  padding: 10px;
+
+  border-radius: 8px;
+  border: 1px solid #ccc;
+
+  outline: none;
+}
+
+.form-control:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 6px rgba(37,99,235,0.3);
+}
+
+/* ===== BUTTON ===== */
+.btn-primary {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+
+  border-radius: 25px;
+  border: none;
+
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+/* ===== LINKS ===== */
+.text-center {
+  text-align: center;
+  margin-top: 10px;
+}
+
+a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .auth-page {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+}
+
+#login_title
+/* ===== LOGIN TITLE ===== */
+.auth-title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.auth-title h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.auth-title p {
+  font-size: 14px;
+  color: #6b7280;
+}
+

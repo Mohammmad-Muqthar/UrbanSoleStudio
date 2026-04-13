@@ -1,0 +1,38 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/styleotp.css' %}">
+
+
+<div class="auth-container">
+
+  <div class="auth-card">
+
+    <h3 class="auth-title auth-success">🔢 Enter OTP</h3>
+    <p class="auth-subtitle">
+      Please enter the OTP sent to your email
+    </p>
+
+    {% if error %}
+    <div class="auth-alert auth-alert-danger">
+      {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+
+      <input type="text" 
+             name="otp" 
+             class="auth-input auth-input-center auth-input-bold"
+             placeholder="Enter OTP"
+             maxlength="6"
+             required>
+
+      <button type="submit" class="auth-btn auth-btn-success">
+        Verify OTP
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

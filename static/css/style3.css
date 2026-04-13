@@ -1,0 +1,95 @@
+/* ===== PAGE ===== */
+*{
+    padding: 0;
+    margin: 0;
+}
+.carousel-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f3f4f6;
+  padding: 40px 20px;
+}
+
+/* ===== CARD ===== */
+.carousel-card {
+  width: 100%;
+  max-width: 450px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* ===== TITLE ===== */
+.carousel-card h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #111827;
+}
+
+/* ===== FORM GROUP ===== */
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+/* INPUT */
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  transition: 0.3s;
+}
+
+.form-group input:focus {
+  border-color: #2563eb;
+  outline: none;
+}
+
+/* IMAGE PREVIEW */
+.carousel-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+/* BUTTON */
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #111827, #374151);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+}
+
+/* DELETE BUTTON STYLE */
+.delete-btn {
+  background: #ef4444;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+}
+
+/* TEXT */
+.carousel-card p {
+  margin: 8px 0;
+  color: #444;
+}

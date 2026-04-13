@@ -1,0 +1,21 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/styleotp.css' %}">
+
+
+<div class="auth-container">
+
+  <div class="auth-card auth-center">
+
+    <h3 class="auth-success mb-3">✅ Password Changed!</h3>
+
+    <p class="auth-subtitle">
+      Your password has been updated successfully.
+    </p>
+
+    <a href="{% url 'signin' %}" class="auth-btn auth-btn-warning">
+      Log in now
+    </a>
+
+  </div>
+
+</div>

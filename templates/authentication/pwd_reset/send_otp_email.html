@@ -1,0 +1,36 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/styleotp.css' %}">
+<div class="auth-container">
+
+  <div class="auth-card">
+
+    <h3 class="auth-title auth-warning">📧 Send OTP</h3>
+    <p class="auth-subtitle">
+      Enter your registered email to receive a verification code
+    </p>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label for="email" class="form-label fw-semibold">
+          Email Address
+        </label>
+
+        <input type="email" 
+               name="email" 
+               id="email" 
+               class="form-control auth-input"
+               placeholder="Enter your email"
+               required>
+      </div>
+
+      <button type="submit" class="btn btn-warning w-100 auth-btn">
+        Send OTP
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

@@ -1,0 +1,316 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+/* ADD IMAGE FORM ONLY */
+
+.add-image-section {
+  margin: 40px auto;
+  max-width: 1250px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+}
+
+.add-image-section h3 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+/* INPUT */
+.add-image-section input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+}
+
+/* BUTTON */
+.upload-btn {
+  width: 100%;
+  padding: 10px;
+  background: black;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.add-cart-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 14px 30px;
+  margin-top: 20px;
+
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+
+  color: #fff;
+  background: linear-gradient(135deg, #111, #333);
+
+  border-radius: 50px;
+  border: none;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+
+  transition: all 0.3s ease;
+}
+
+.add-cart-btn i {
+  font-size: 18px;
+}
+
+/* Hover effect */
+.add-cart-btn:hover {
+  background: linear-gradient(135deg, #000, #555);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+/* Click effect */
+.add-cart-btn:active {
+  transform: scale(0.96);
+}
+.product-page {
+  position: relative;
+  z-index: 1;
+}
+</style>
+
+
+
+<div style="padding: 50px;">
+<div class="product-page">
+
+  <div class="pp-container">
+
+    <!-- LEFT -->
+    <div class="pp-left">
+      <div class="pp-gallery">
+
+        <!-- ===== MAIN IMAGE ===== -->
+        <div class="pp-main-image" style="position: relative;">
+
+          {% if product.images.first %}
+            <img id="mainImage"
+                 src="{{ product.images.first.image.url }}"
+                 data-id="{{ product.images.first.pk }}">
+          {% else %}
+            <img id="mainImage" src="" alt="No Image">
+          {% endif %}
+
+          <!-- ===== EDIT / DELETE BUTTONS ===== -->
+          {% if request.user.is_staff and product.images.first %}
+          <div class="pp-admin-btns">
+            <a id="editBtn"
+               href="{% url 'image_edit' product.images.first.pk %}"
+               class="edit-btn">Edit</a>
+
+            <a id="deleteBtn"
+               href="{% url 'image_delete' product.images.first.pk %}"
+               class="delete-btn">Delete</a>
+          </div>
+          {% endif %}
+
+        </div>
+
+        <!-- ===== THUMBNAILS ===== -->
+        <div class="pp-thumbnails">
+          {% for image in product.images.all %}
+            <img src="{{ image.image.url }}"
+                 data-id="{{ image.pk }}"
+                 onclick="changeImage(this)">
+          {% endfor %}
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="pp-right">
+
+      <form id="addToCartForm" method="POST" action="{% url 'add_to_cart' product.id %}" data-product-title="{{ product.title }}">
+ 
+        {% csrf_token %}
+
+        <div class="pp-details">
+
+          <h2>{{ product.title }}</h2>
+          <p class="desc">{{ product.desc }}</p>
+
+          <h3 class="price">₹{{ product.price }}</h3>
+          <!-- <p class="stock"><strong>Stock:</strong> {{ product.stock }}</p> -->
+
+          
+  
+
+  <h5>Select Size:</h5>
+
+  <div class="pp-sizes">
+    {% for s in product.sizes.all %}
+      <label class="size-option">
+        <input type="radio" name="size" value="{{ s.name }}" required>
+        <span>{{ s.name }}</span>
+      </label>
+    {% endfor %}
+  </div>
+
+  <button type="submit" class="add-cart-btn">
+    <i class="bi bi-cart3"></i> Add to Cart
+  </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+</div>
+
+
+<!-- ===== ADD IMAGE FORM ===== -->
+{% if request.user.is_staff %}
+<div class="add-image-section">
+
+  <h3>Add More Images</h3>
+
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label>Image</label>
+    {{ form.image }}
+
+    <label>Caption</label>
+    {{ form.caption }}
+
+    <button type="submit" class="upload-btn">
+      Upload Image
+    </button>
+
+  </form>
+
+</div>
+{% endif %}
+
+
+
+
+<div id="cart-popup" class="cart-popup">
+  <span id="cart-popup-text"></span>
+</div>
+
+<style>
+.cart-popup {
+  position: fixed;
+  top: 100px;
+  right: 50px;
+  height: 70px;
+  width: 200px;
+
+  background: #ffffff;
+  color: #000000;
+
+  padding: 12px 20px;
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+
+  opacity: 0;
+  transform: translateY(-20px);
+
+  transition: all 0.4s ease;
+
+  z-index: 9999;
+}
+
+/* SHOW STATE */
+.cart-popup.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+</style>
+
+
+
+<!-- ===== JS FOR DYNAMIC IMAGE + BUTTONS ===== -->
+<script>
+function changeImage(element) {
+
+  // change main image
+  const mainImage = document.getElementById("mainImage");
+  mainImage.src = element.src;
+
+  // get selected image id
+  const imageId = element.getAttribute("data-id");
+
+  // update buttons dynamically
+  document.getElementById("editBtn").href = `/products/image/edit/${imageId}/`;
+  document.getElementById("deleteBtn").href = `/products/image/delete/${imageId}/`;
+}
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+  const form = document.getElementById("addToCartForm");
+
+  if (form) {
+    form.addEventListener("submit", function(e){
+
+      // 👇 CHECK LOGIN
+      const isAuthenticated = "{{ user.is_authenticated }}" === "True";
+
+      if (!isAuthenticated) {
+        e.preventDefault();   // stop form
+
+        alert("⚠️ Please login to add items to cart");
+        return;
+      }
+
+      // ✅ allow AJAX only if logged in
+      e.preventDefault();
+
+      let url = form.action;
+      let formData = new FormData(form);
+
+      fetch(url, {
+        method: "POST",
+        headers: {
+          "X-CSRFToken": document.querySelector('[name=csrfmiddlewaretoken]').value
+        },
+        body: formData
+      })
+      .then(response => response.json())
+      .then(data => {
+        const productTitle = form.getAttribute("data-product-title");
+
+        const popup = document.getElementById("cart-popup");
+        const popupText = document.getElementById("cart-popup-text");
+
+        popupText.innerText = productTitle + " added to cart ✅";
+
+        popup.classList.add("show");
+
+        setTimeout(() => {
+          popup.classList.remove("show");
+        }, 2000);
+      });
+
+    });
+  }
+
+});
+</script>
+
+
+{% endblock %}

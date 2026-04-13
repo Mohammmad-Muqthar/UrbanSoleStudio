@@ -1,0 +1,32 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style5.css' %}">
+
+<div class="my-form-wrapper">
+
+  <div class="my-form-card">
+    <h2>Edit Image</h2>
+
+    <img src="{{ object.image.url }}" class="delete-img">
+
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="my-form-group">
+        <label>Change Image</label> 
+        {{ form.image }}
+      </div>
+
+      <div class="my-form-group">
+        <label>Caption</label>
+        {{ form.caption }}
+      </div>
+
+      <button type="submit" class="my-btn my-update-btn">
+        Update Image
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

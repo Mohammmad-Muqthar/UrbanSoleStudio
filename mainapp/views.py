@@ -1,6 +1,8 @@
 from django.shortcuts import render
+from django.urls import reverse_lazy
 from .models import CarouselImage
-from .models import ProductImage
+from products.models import Category
+
 
 # Views.py handles request-response
 # It also handles the DML and DQL operations required for the same.
@@ -11,8 +13,8 @@ def homeView(request):
     template = 'mainapp/home.html'
     context = {
         # This will be an array of all active carousel image objects mapped from DB
-        'carousel_images' : CarouselImage.objects.filter(is_active = True),
-        'products' : ProductImage.objects.filter(is_available=True)
+        'carousel_images' : CarouselImage.objects.filter(is_active = False),
+        'category_images' : Category.objects.all()
     }
 
     return render(
@@ -24,65 +26,54 @@ def homeView(request):
 def aboutView(request):
     template = 'mainapp/about.html'
 
-    return render(
-        request = request,
-        template_name= template,
-        context={}
-    )
-
-def contactView(request):
-    template = 'mainapp/contact.html'
+    context = {
+    }
 
     return render(
-        request = request,
-        template_name= template,
-        context={}
+        request=request,
+        template_name=template,
+        context=context
     )
 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-# Class based generic views
 from django.views.generic import (
-    CreateView,
-    ListView, DetailView,
-    UpdateView, 
-    DeleteView
+        ListView,CreateView,DeleteView,UpdateView
+
 )
-
 class CarouselImageList(ListView):
-    template_name = 'mainapp/carousel_list.html'
+    template_name = 'mainapp/carousel/carousel_list.html'
     model = CarouselImage
-    context_object_name = 'carousel_images'    
+    context_object_name = 'carousel_images'
+
+class CreateImageView(CreateView):
+    template_name = 'mainapp/carousel/add_carousel.html'
+    model = CarouselImage
+    fields ='__all__'
+    success_url = reverse_lazy('carousel_list')
 
 
-    class AddCarouselImage(CreateView):
-        model = CarouselImage
-        template_name = 'mainapp/carousel/add_carousel.html'
-        fields = '__all__'
-        success_url = '/'
+class DeleteImageView(DeleteView):
+    template_name = 'mainapp/carousel/del_carousel.html'
+    model = CarouselImage
+    fields ='__all__'
+    success_url = reverse_lazy('carousel_list')
+    
+
+ 
+class UpdateImageView(UpdateView):
+    template_name = 'mainapp/carousel/edit_carousel.html'
+    model = CarouselImage
+    fields ='__all__'
+    success_url = reverse_lazy('carousel_list')
 
 
-    class UpdateCarouselImage(UpdateView):
-        model = CarouselImage
-        template_name = 'mainapp/carousel/edit_carousel.html'
-        fields = '__all__'
-        success_url = '/'
 
 
-    class DeleteCarouselImage(DeleteView):
-        model = CarouselImage
-        template_name = 'mainapp/carousel/del_carousel.html'
-        fields = '__all__'
-        success_url = '/'
+
+
+
+
+

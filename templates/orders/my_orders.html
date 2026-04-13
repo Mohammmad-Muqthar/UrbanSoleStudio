@@ -1,0 +1,107 @@
+{% extends 'base/base.html' %}
+
+{% block content %}
+
+<style>
+.order-container {
+  max-width: 1000px;
+  margin: 40px auto;
+}
+
+.order-card {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: #fff;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.order-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.order-details {
+  flex: 1;
+}
+
+.order-details h4 {
+  margin: 0;
+}
+
+.order-meta {
+  font-size: 14px;
+  color: #555;
+}
+
+.status {
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: green;
+  color: white;
+  display: inline-block;
+  margin-top: 5px;
+}
+
+.view-btn {
+  background: black;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.empty {
+  text-align: center;
+  margin-top: 50px;
+}
+</style>
+
+<div class="order-container">
+
+  <h2>My Orders</h2>
+
+  {% for order in orders %}
+    
+    {% for item in order.items.all %}
+    <div class="order-card">
+
+      <!-- IMAGE -->
+      <img src="{{ item.product.images.first.image.url }}" class="order-img">
+
+      <!-- DETAILS -->
+      <div class="order-details">
+        <h4>{{ item.product.name }}</h4>
+
+        <p class="order-meta">
+          Size: {{ item.size }} | Qty: {{ item.quantity }}
+        </p>
+
+        <p class="order-meta">
+          ₹{{ item.price }}
+        </p>
+
+  
+      </div>
+
+      <!-- BUTTON -->
+      <a href="{% url 'order_status' order.id %}" class="view-btn">
+        View
+      </a>
+
+    </div>
+    {% endfor %}
+
+  {% empty %}
+    <p class="empty">No orders yet 😢</p>
+  {% endfor %}
+
+</div>
+
+{% endblock %}

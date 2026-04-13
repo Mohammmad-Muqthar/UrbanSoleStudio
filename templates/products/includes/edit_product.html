@@ -1,0 +1,59 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style4.css' %}">
+<div style="padding: 20px;">
+<div class="my-form-wrapper">
+
+  <div class="my-form-card">
+    <h2>Edit Product</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="my-form-group">
+        <label>Product Title</label>
+        {{ form.title }}
+      </div>
+
+      <div class="my-form-group">
+        <label>Description</label>
+        {{ form.desc }}
+      </div>
+
+      <div class="my-form-group">
+        <label>Image</label>
+        {{ form.thumbnail }}
+      </div>
+
+      <div class="my-form-group">
+        <label>Price</label>
+        {{ form.price }}
+      </div>
+
+      <div class="my-form-group">
+        <label>Stock</label>
+        {{ form.stock }}
+      </div>
+
+      <div class="my-form-group">
+        <label>Sizes</label>
+
+        <div class="my-size-options">
+          {% for checkbox in form.sizes %}
+            <label class="my-size-item">
+              {{ checkbox.tag }}
+              <span>{{ checkbox.choice_label }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <button type="submit" class="my-btn my-update-btn">
+        Update Product
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+</div>

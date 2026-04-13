@@ -1,0 +1,206 @@
+{% extends 'base/base.html' %}
+
+
+{% block content %}
+<style>
+/* ===== FORM ONLY (SAFE CLASSES) ===== */
+
+.my-form-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
+
+.my-form-card {
+  width: 100%;
+  max-width: 1800px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.my-form-card h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* GROUP */
+.my-form-group {
+  margin-bottom: 15px;
+}
+
+.my-form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+/* INPUT */
+.my-form-card input,
+.my-form-card textarea,
+.my-form-card select {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #111;
+  border-radius: 6px;
+  background: #fff;
+}
+
+/* SIZES */
+.my-size-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.my-size-item input {
+  display: none;
+}
+
+.my-size-item span {
+  padding: 8px 14px;
+  border: 2px solid #000;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.my-size-item input:checked + span {
+  background: #000;
+  color: #fff;
+}
+
+/* BUTTON */
+.my-submit-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #111827, #374151);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+</style>
+<div class="carousel-page container py-5">
+
+  <!-- ===== PRODUCTS (ALWAYS VISIBLE) ===== -->
+  <div class="container">
+    <div class="row">
+
+      <div>
+        <h2>Products</h2>
+        <p>buy your product</p>
+      </div>
+
+      {% for product in products %}
+      <div class="col-md-4 mb-4">
+
+        <div class="card-box">
+
+          <!-- IMAGE -->
+          <div class="image">
+            <a href="{% url 'product_detail' product.pk %}">
+              <img src="{{ product.thumbnail.url }}" alt="Product Image">
+            </a>
+
+            {% if request.user.is_staff %}
+            <div class="overlay">
+              <a href="{% url 'product_edit' product.pk  %}" class="edit">Edit</a>
+              <a href="{% url 'product_delete' product.pk %}" class="delete">Delete</a>
+            </div>
+            {% endif %}
+          </div>
+
+          <!-- CONTENT -->
+          <div class="content">
+            <a href="{% url 'product_detail' product.pk %}">
+              <h5>{{ product.title }}</h5>
+            </a>
+
+            <p>{{ product.desc|truncatechars:60 }}</p>
+
+            <div class="product-info">
+              <span class="price">₹{{ product.price }}</span>
+              <span class="quantity d-none">Stock: {{ product.stock }}</span>
+            </div>
+
+            <!-- SIZES -->
+            <div class="card-sizes">sizes:
+              {% for s in product.sizes.all %}
+                <span class="size-badge">{{ s.name }}</span>
+              {% endfor %}
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+
+
+  <!-- ===== ADD PRODUCT FORM (ONLY ADMIN) ===== -->
+  {% if request.user.is_staff %}
+<div class="my-form-wrapper">
+
+  <div class="my-form-card">
+    <h2>Add Product ({{ category.title }})</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="my-form-group">
+        <label>Product Title</label>
+        {{ form.title }}
+      </div>
+
+      <div class="my-form-group">
+        <label>Description</label>
+        {{ form.desc }}
+      </div>
+
+      <div class="my-form-group">
+        <label>Image</label>
+        {{ form.thumbnail }}
+      </div>
+
+      <div class="my-form-group">
+        <label>Price</label>
+        {{ form.price }}
+      </div>
+
+      <div class="my-form-group">
+        <label>Stock</label>
+        {{ form.stock }}
+      </div>
+
+      <div class="my-form-group">
+        <label>Select Sizes</label>
+
+        <div class="my-size-options">
+          {% for checkbox in form.sizes %}
+            <label class="my-size-item">
+              {{ checkbox.tag }}
+              <span>{{ checkbox.choice_label }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+
+
+
+
+      
+      <button type="submit" class="my-submit-btn">
+        Add Product
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+{% endif %}
+{% endblock %}

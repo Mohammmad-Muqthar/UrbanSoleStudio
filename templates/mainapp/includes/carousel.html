@@ -1,27 +1,40 @@
-<div class="carousel-container">
-  <div id="carouselExampleFade" class="carousel slide carousel-fade" data-bs-ride="carousel">
+{% load static %}
 
-    <div class="carousel-inner">
+<div class="carousel-page">
 
-      {% for img in carousel_images %}
-      <div class="carousel-item {% if forloop.first %}active{% endif %}">
-        <img src="{{ img.image.url }}" class="d-block w-100" alt="">
-      </div>
-      {% endfor %}
+<div id="modernCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
 
+ <div class="carousel-inner">
+
+  {% for image in carousel_images %}
+  <div class="carousel-item {% if forloop.first %}active{% endif %}">
+  
+  <div class="hero-slide" style="background-image: url('{{ image.image.url }}');">
+    
+    <div class="hero-content">
+      <h1>{{ image.title }}</h1>
+      <p>{{ image.caption }}</p>
     </div>
-
-    <div class="carousel-text">
-        Latest Shoe Collection 👟
-    </div>
-
-    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="prev">
-      <span class="carousel-control-prev-icon"></span>
-    </button>
-
-    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="next">
-      <span class="carousel-control-next-icon"></span>
-    </button>
 
   </div>
+
+</div>
+  {% empty %}
+    <p>No images found</p>
+  {% endfor %}
+
+</div>
+</div>
+
+  <!-- Controls -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#modernCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+
+  <button class="carousel-control-next" type="button" data-bs-target="#modernCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+
+</div>
+
 </div>

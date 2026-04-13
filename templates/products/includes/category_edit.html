@@ -1,0 +1,28 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style2.css' %}">
+<div class="category-form-page">
+
+  <div class="category-card">
+    <h2>Edit Category</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label>Title</label>
+        {{ form.title }}
+      </div>
+
+      <div class="form-group">
+        <label>Image</label>
+        {{ form.image }}
+      </div>
+
+      <button type="submit" class="btn-primary">
+        Update
+      </button>
+    </form>
+
+  </div>
+
+</div>
